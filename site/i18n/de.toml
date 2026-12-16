@@ -1,0 +1,158 @@
+[skip_to_content]
+other = "Direkt zum Inhalt springen"
+
+[nav_home]
+other = "Start"
+[nav_showacts]
+other = "Showacts"
+[nav_walking_acts]
+other = "Walking Acts"
+[nav_shows]
+other = "Shows"
+[nav_b2b]
+other = "Firmenevents Berlin"
+[nav_about]
+other = "Über uns"
+[nav_contact]
+other = "Kontakt"
+[nav_cta]
+other = "Show anfragen"
+[nav_menu_open]
+other = "Menü öffnen"
+[nav_menu_close]
+other = "Menü schließen"
+[lang_switch_label]
+other = "Sprache wechseln"
+
+[hero_kicker]
+other = "Berlin · Deutschland · Europa"
+[hero_cta_primary]
+other = "Show unverbindlich anfragen"
+[hero_cta_secondary]
+other = "Acts & Shows entdecken"
+
+[home_formats_eyebrow]
+other = "Repertoire & Formate"
+[home_formats_title]
+other = "Maßgeschneiderte Bühnenenergie für jedes Event"
+[home_formats_sub]
+other = "Von kompakten Gala-Showacts bis zur abendfüllenden Street-Theatre-Produktion und interaktiven Walking Acts."
+[home_b2b_eyebrow]
+other = "B2B Entertainment Berlin"
+[home_b2b_title]
+other = "Spezialisierte Formate für Agenturen & Unternehmen in Berlin"
+[home_showreel_eyebrow]
+other = "Live auf der Bühne"
+[home_showreel_title]
+other = "Showreel & Bühneneindrücke"
+
+[spec_duration]
+other = "Dauer"
+[spec_cast]
+other = "Besetzung"
+[spec_stage]
+other = "Bühnenfläche"
+[spec_occasions]
+other = "Anlässe"
+
+[faq_eyebrow]
+other = "Häufige Fragen"
+[faq_title]
+other = "Wichtige Infos zu Buchung & Technik"
+
+[form_eyebrow]
+other = "Direktkontakt & Booking"
+[form_title]
+other = "Unverbindliche Show-Anfrage"
+[form_subtitle]
+other = "Antwort innerhalb von 24 Stunden direkt von unserem Berliner Management."
+[form_name]
+other = "Name / Unternehmen"
+[form_name_placeholder]
+other = "z. B. Laura Becker · Eventagentur Berlin"
+[form_email]
+other = "E-Mail-Adresse"
+[form_email_placeholder]
+other = "name@unternehmen.de"
+[form_phone]
+other = "Telefon (optional)"
+[form_phone_placeholder]
+other = "+49 ..."
+[form_date]
+other = "Event-Datum (optional)"
+[form_location]
+other = "Veranstaltungsort / Stadt"
+[form_location_placeholder]
+other = "z. B. Berlin, Kraftwerk / Messe"
+[form_act]
+other = "Gewünschtes Format / Act"
+[form_act_placeholder]
+other = "Bitte wählen (optional)"
+[form_message]
+other = "Details zu Ihrem Event"
+[form_message_placeholder]
+other = "Anlass, Gästezahl, gewünschte Showzeit oder Bühnensituation..."
+[form_consent]
+other = "Ich habe die Datenschutzerklärung gelesen und stimme der Verarbeitung meiner Angaben zur Bearbeitung der Anfrage zu."
+[form_privacy_link]
+other = "Datenschutzerklärung"
+[form_submit]
+other = "Show-Anfrage absenden"
+[form_sending]
+other = "Anfrage wird gesendet..."
+[form_success]
+other = "Vielen Dank! Ihre Anfrage wurde erfolgreich übermittelt. Wir melden uns kurzfristig."
+[form_error]
+other = "Die Anfrage konnte leider nicht gesendet werden. Bitte nutzen Sie hi@funky-monkeys.de oder +49 1577 6085281."
+[form_err_name]
+other = "Bitte geben Sie Ihren Namen ein (mind. 2 Zeichen)."
+[form_err_email]
+other = "Bitte geben Sie eine gültige E-Mail-Adresse ein."
+[form_err_message]
+other = "Bitte beschreiben Sie Ihr Event kurz (mind. 10 Zeichen)."
+[form_err_consent]
+other = "Bitte bestätigen Sie den Datenschutzhinweis."
+
+[video_play_label]
+other = "Showreel laden & abspielen"
+[video_privacy_hint]
+other = "2-Klick-Datenschutz: Erst beim Klick wird eine Verbindung zu youtube-nocookie.com aufgebaut."
+
+[footer_tagline]
+other = "Zeitgenössischer Zirkus, Breakdance, Akrobatik und interaktive Showformate aus Berlin für Galas, Firmenevents und Festivals."
+[footer_formats]
+other = "Formate"
+[footer_company]
+other = "Berlin & Studio"
+[footer_partner]
+other = "Partner & Spezialformat"
+[footer_partner_desc]
+other = "Unser exklusives Comedy-Kellner- & Dinner-Show-Format:"
+[footer_legal]
+other = "Rechtliches"
+[footer_imprint]
+other = "Impressum (§ 5 DDG)"
+[footer_privacy]
+other = "Datenschutz (DSGVO)"
+[footer_cookie_settings]
+other = "Cookie-Einstellungen"
+
+[consent_title]
+other = "Datenschutz & Statistik"
+[consent_text]
+other = "Wir setzen standardmäßig keine Tracker. Nur mit Ihrer Einwilligung aktivieren wir Google Analytics (GA4) zur Messung von Formular- und Seitenaufrufen."
+[consent_accept]
+other = "Statistik erlauben"
+[consent_decline]
+other = "Nur notwendige"
+
+[read_more]
+other = "Details ansehen"
+[breadcrumb_home]
+other = "Startseite"
+[not_found_title]
+other = "Seite nicht gefunden"
+[not_found_body]
+other = "Die angeforderte Bühnenseite existiert nicht oder wurde verschoben."
+[not_found_cta]
+other = "Zur Startseite"

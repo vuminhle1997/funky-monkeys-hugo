@@ -1,0 +1,17 @@
+# Project-scoped Codex CLI configuration for funky-monkeys-hugo
+approval_policy = "on-request"
+sandbox_mode = "workspace-write"
+
+[shell_environment_policy]
+inherit = "core"
+exclude = [
+  "SMTP_PASS",
+  "SMTP_USER",
+  "AWS_*",
+  "*_SECRET*",
+  "*_TOKEN*",
+  "*_KEY*"
+]
+
+[tui]
+notifications = true

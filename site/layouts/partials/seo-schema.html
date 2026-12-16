@@ -1,0 +1,74 @@
+{{- $graph := slice -}}
+
+{{- $logoURL := printf "%sfavicon.svg" .Site.BaseURL -}}
+{{- $org := dict
+  "@type" "PerformingGroup"
+  "@id" (printf "%s#performing-group" .Site.BaseURL)
+  "name" .Site.Params.brandName
+  "alternateName" (slice "Funky Monkeys" "Funky Monkeys Berlin")
+  "url" .Site.BaseURL
+  "logo" $logoURL
+  "description" .Site.Params.description
+  "telephone" .Site.Params.phone
+  "email" .Site.Params.email
+  "foundingLocation" (dict "@type" "Place" "name" "Berlin, Germany")
+  "areaServed" (slice "Berlin" "Germany" "Austria" "Switzerland" "Europe")
+  "genre" (slice "Contemporary Circus" "Acrobatics" "Breakdance" "Physical Theatre" "Corporate Entertainment")
+  "address" (dict
+    "@type" "PostalAddress"
+    "streetAddress" .Site.Params.street
+    "postalCode" .Site.Params.postalCode
+    "addressLocality" .Site.Params.city
+    "addressCountry" .Site.Params.country
+  )
+  "sameAs" .Site.Params.sameAs
+  "contactPoint" (dict
+    "@type" "ContactPoint"
+    "contactType" "bookings"
+    "telephone" .Site.Params.phone
+    "email" .Site.Params.email
+    "availableLanguage" (slice "German" "English")
+  )
+-}}
+{{- $graph = $graph | append $org -}}
+
+{{- if and (not .IsHome) (ne .Kind "404") -}}
+  {{- $homeTitle := i18n "breadcrumb_home" -}}
+  {{- $crumbs := slice (dict "@type" "ListItem" "position" 1 "name" $homeTitle "item" .Site.Home.Permalink) -}}
+  {{- $pos := 2 -}}
+  {{- if and .Parent (not .Parent.IsHome) -}}
+    {{- $crumbs = $crumbs | append (dict "@type" "ListItem" "position" $pos "name" .Parent.Title "item" .Parent.Permalink) -}}
+    {{- $pos = add $pos 1 -}}
+  {{- end -}}
+  {{- $crumbs = $crumbs | append (dict "@type" "ListItem" "position" $pos "name" .Title "item" .Permalink) -}}
+  {{- $graph = $graph | append (dict "@type" "BreadcrumbList" "itemListElement" $crumbs) -}}
+{{- end -}}
+
+{{- if or (eq .Section "showacts") (eq .Section "shows") (eq .Section "walking-acts") .Params.serviceType -}}
+  {{- $service := dict
+    "@type" "Service"
+    "name" .Title
+    "description" (.Description | default .Summary)
+    "provider" (dict "@id" (printf "%s#performing-group" .Site.BaseURL))
+    "areaServed" (slice "Berlin" "Germany" "Europe")
+    "url" .Permalink
+  -}}
+  {{- $graph = $graph | append $service -}}
+{{- end -}}
+
+{{- with .Params.faqs -}}
+  {{- $faqEntities := slice -}}
+  {{- range . -}}
+    {{- $faqEntities = $faqEntities | append (dict
+      "@type" "Question"
+      "name" .q
+      "acceptedAnswer" (dict "@type" "Answer" "text" .a)
+    ) -}}
+  {{- end -}}
+  {{- if gt (len $faqEntities) 0 -}}
+    {{- $graph = $graph | append (dict "@type" "FAQPage" "mainEntity" $faqEntities) -}}
+  {{- end -}}
+{{- end -}}
+
+{{- $schema := dict "@context" "https://schema.org" "@graph" $graph -}}
+<script type="application/ld+json">{{ $schema | jsonify | safeJS }}</script>

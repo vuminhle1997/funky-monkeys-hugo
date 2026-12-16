@@ -1,0 +1,71 @@
+baseURL = "https://www.funky-monkeys.show/"
+title = "The Funky Monkeys"
+defaultContentLanguage = "de"
+defaultContentLanguageInSubdir = false
+enableRobotsTXT = false
+enableGitInfo = false
+timeout = "60s"
+
+[pagination]
+  pagerSize = 12
+
+[imaging]
+  resampleFilter = "Lanczos"
+  [imaging.jpeg]
+    quality = 84
+  [imaging.webp]
+    quality = 82
+  [imaging.avif]
+    quality = 75
+
+[markup]
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      unsafe = false
+  [markup.highlight]
+    noClasses = false
+
+[security]
+  [security.exec]
+    allow = ['^(dart-)?sass$', '^go$', '^git$', '^node$', '^postcss$', '^tailwindcss$']
+
+[languages]
+  [languages.de]
+    label = "Deutsch"
+    locale = "de-DE"
+    contentDir = "content/de"
+    weight = 1
+    title = "The Funky Monkeys — Akrobatik, Breakdance & Showacts aus Berlin"
+    [languages.de.params]
+      description = "The Funky Monkeys aus Berlin: Spektakuläre Akrobatik, Breakdance, Showacts, Walking Acts und Dinner-Shows für Firmenevents, Galas & Festivals."
+      ogLocale = "de_DE"
+
+  [languages.en]
+    label = "English"
+    locale = "en-US"
+    contentDir = "content/en"
+    weight = 2
+    title = "The Funky Monkeys — Acrobatics, Breakdance & Stage Shows in Berlin"
+    [languages.en.params]
+      description = "The Funky Monkeys from Berlin: High-energy acrobatics, breakdance, corporate gala showacts, walking acts, and contemporary circus across Europe."
+      ogLocale = "en_US"
+
+[params]
+  brandName = "The Funky Monkeys"
+  legalOwner = "Toan Le"
+  street = "Grüntaler Str. 18"
+  postalCode = "13357"
+  city = "Berlin"
+  country = "DE"
+  phone = "+49 1577 6085281"
+  phoneHref = "+4915776085281"
+  email = "hi@funky-monkeys.de"
+  showWaitersURL = "https://www.show-waiters.com/"
+  # Optional GA4 Measurement ID (e.g. "G-XXXXXXXXXX"). Loaded only after DSGVO opt-in consent.
+  ga4MeasurementId = ""
+  defaultImage = "images/hero-stage.jpg"
+  sameAs = [
+    "https://www.instagram.com/thefunkymonkeysshow/",
+    "https://www.youtube.com/@funkymonkeysberlin",
+    "https://www.show-waiters.com/"
+  ]

@@ -1,0 +1,158 @@
+[skip_to_content]
+other = "Skip to main content"
+
+[nav_home]
+other = "Home"
+[nav_showacts]
+other = "Showacts"
+[nav_walking_acts]
+other = "Walking Acts"
+[nav_shows]
+other = "Shows"
+[nav_b2b]
+other = "Corporate Berlin"
+[nav_about]
+other = "About"
+[nav_contact]
+other = "Contact"
+[nav_cta]
+other = "Book a Show"
+[nav_menu_open]
+other = "Open navigation menu"
+[nav_menu_close]
+other = "Close navigation menu"
+[lang_switch_label]
+other = "Switch language"
+
+[hero_kicker]
+other = "Berlin · Germany · Europe"
+[hero_cta_primary]
+other = "Request Show Availability"
+[hero_cta_secondary]
+other = "Explore Acts & Shows"
+
+[home_formats_eyebrow]
+other = "Repertoire & Formats"
+[home_formats_title]
+other = "Tailored Stage Energy for Every Event"
+[home_formats_sub]
+other = "From high-impact gala showacts to full-length contemporary street-theatre productions and interactive walking acts."
+[home_b2b_eyebrow]
+other = "B2B Entertainment Berlin"
+[home_b2b_title]
+other = "Dedicated Formats for Corporate Events & Agencies in Berlin"
+[home_showreel_eyebrow]
+other = "Live on Stage"
+[home_showreel_title]
+other = "Showreel & Stage Highlights"
+
+[spec_duration]
+other = "Duration"
+[spec_cast]
+other = "Cast Size"
+[spec_stage]
+other = "Stage Space"
+[spec_occasions]
+other = "Occasions"
+
+[faq_eyebrow]
+other = "Frequently Asked Questions"
+[faq_title]
+other = "Booking, Stage & Technical Details"
+
+[form_eyebrow]
+other = "Direct Booking Desk"
+[form_title]
+other = "Send a Booking Inquiry"
+[form_subtitle]
+other = "Personal response within 24 hours directly from our Berlin production team."
+[form_name]
+other = "Name / Company"
+[form_name_placeholder]
+other = "e.g. Laura Becker · Event Agency Berlin"
+[form_email]
+other = "Email Address"
+[form_email_placeholder]
+other = "name@company.com"
+[form_phone]
+other = "Phone (optional)"
+[form_phone_placeholder]
+other = "+49 ..."
+[form_date]
+other = "Event Date (optional)"
+[form_location]
+other = "Event Venue / City"
+[form_location_placeholder]
+other = "e.g. Berlin, Kraftwerk / Trade Fair"
+[form_act]
+other = "Preferred Format / Act"
+[form_act_placeholder]
+other = "Select format (optional)"
+[form_message]
+other = "Event Details"
+[form_message_placeholder]
+other = "Occasion, guest count, preferred show timing, or stage setup..."
+[form_consent]
+other = "I have read the privacy policy and consent to the processing of my data to handle this inquiry."
+[form_privacy_link]
+other = "Privacy Policy"
+[form_submit]
+other = "Send Booking Request"
+[form_sending]
+other = "Sending request..."
+[form_success]
+other = "Thank you! Your inquiry has been sent. Our Berlin team will reply shortly."
+[form_error]
+other = "Unable to submit right now. Please contact hi@funky-monkeys.de or +49 1577 6085281 directly."
+[form_err_name]
+other = "Please enter your name (at least 2 characters)."
+[form_err_email]
+other = "Please enter a valid email address."
+[form_err_message]
+other = "Please include a short event note (at least 10 characters)."
+[form_err_consent]
+other = "Please accept the privacy notice to proceed."
+
+[video_play_label]
+other = "Load & Play Showreel"
+[video_privacy_hint]
+other = "Two-click privacy protection: No connection to youtube-nocookie.com is made until you click."
+
+[footer_tagline]
+other = "Contemporary circus, breakdance, acrobatics, and interactive walking acts from Berlin for galas, corporate events, and festivals."
+[footer_formats]
+other = "Formats"
+[footer_company]
+other = "Berlin & Studio"
+[footer_partner]
+other = "Partner & Signature Act"
+[footer_partner_desc]
+other = "Our signature comedy-waiter & gala dinner entertainment:"
+[footer_legal]
+other = "Legal"
+[footer_imprint]
+other = "Imprint (§ 5 DDG)"
+[footer_privacy]
+other = "Privacy Policy (GDPR)"
+[footer_cookie_settings]
+other = "Cookie Settings"
+
+[consent_title]
+other = "Privacy & Analytics"
+[consent_text]
+other = "Zero trackers load by default. Only with your consent do we enable Google Analytics (GA4) to measure page and booking form interactions."
+[consent_accept]
+other = "Allow Analytics"
+[consent_decline]
+other = "Essential Only"
+
+[read_more]
+other = "View Details"
+[breadcrumb_home]
+other = "Home"
+[not_found_title]
+other = "Page Not Found"
+[not_found_body]
+other = "The requested stage page does not exist or has moved."
+[not_found_cta]
+other = "Back to Home"

@@ -1,0 +1,93 @@
+version: "2"
+
+run:
+  timeout: 3m
+  tests: true
+  modules-download-mode: readonly
+
+linters:
+  default: none
+  enable:
+    # Bugs & correctness
+    - errcheck
+    - govet
+    - ineffassign
+    - staticcheck
+    - unused
+    - bodyclose
+    - contextcheck
+    - durationcheck
+    - errorlint
+    - nilerr
+    - noctx
+    - rowserrcheck
+
+    # Security (critical for SMTP, TLS, HTTP headers, env handling)
+    - gosec
+
+    # Style, readability & maintainability
+    - gocritic
+    - misspell
+    - prealloc
+    - revive
+    - unconvert
+    - unparam
+    - wastedassign
+
+  settings:
+    errcheck:
+      check-type-assertions: true
+      check-blank: true
+      exclude-functions:
+        # godotenv.Load() intentionally fails when .env is absent in container prod
+        - github.com/joho/godotenv.Load
+
+    govet:
+      enable-all: true
+      disable:
+        - fieldalignment
+
+    gosec:
+      excludes:
+        # G104 duplicates errcheck
+        - G104
+      config:
+        global:
+          audit: true
+
+    revive:
+      rules:
+        - name: exported
+          disabled: false
+        - name: var-naming
+        - name: error-return
+        - name: error-strings
+        - name: context-as-argument
+        - name: context-keys-type
+        - name: unhandled-error
+          arguments:
+            - "fmt.Printf"
+            - "fmt.Println"
+
+    gocritic:
+      enabled-tags:
+        - diagnostic
+        - style
+        - performance
+
+  exclusions:
+    rules:
+      - path: _test\.go
+        linters:
+          - gosec
+          - errcheck
+          - unparam
+
+formatters:
+  enable:
+    - gofmt
+    - goimports
+  settings:
+    goimports:
+      local-prefixes:
+        - funky-monkeys-hugo

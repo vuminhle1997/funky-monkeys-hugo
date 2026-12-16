@@ -1,0 +1,48 @@
+# Internal HTTP/2 cleartext (h2c) + HTTP/1.1 static server for funky-monkeys-web.
+# TLS, HTTP/3 (QUIC), domain redirects, and edge compression are handled by external Caddy.
+{
+	auto_https off
+	admin off
+	servers {
+		protocols h1 h2c
+	}
+}
+
+:8080 {
+	handle /api/* {
+		header Cache-Control "no-store"
+		reverse_proxy funky-monkeys-mailer:8080 {
+			flush_interval -1
+		}
+	}
+
+	handle /healthz {
+		header Cache-Control "no-store"
+		reverse_proxy funky-monkeys-mailer:8080 {
+			flush_interval -1
+		}
+	}
+
+	handle {
+		root * /srv
+		file_server {
+			precompressed zstd br gzip
+		}
+
+		@immutable path *.css *.js *.woff2 *.webp *.avif *.jpg *.jpeg *.png *.svg *.ico
+		header @immutable Cache-Control "public, max-age=31536000, immutable"
+
+		@documents {
+			not path *.css *.js *.woff2 *.webp *.avif *.jpg *.jpeg *.png *.svg *.ico
+		}
+		header @documents Cache-Control "public, max-age=300, stale-while-revalidate=86400, stale-if-error=604800"
+
+		handle_errors {
+			@404 expression `{err.status_code} == 404`
+			handle @404 {
+				rewrite * /404.html
+				file_server
+			}
+		}
+	}
+}

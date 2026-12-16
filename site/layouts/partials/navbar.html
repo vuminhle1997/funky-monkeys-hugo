@@ -1,0 +1,84 @@
+{{- $lang := .Site.Language.Lang -}}
+{{- $b2bPath := cond (eq $lang "de") "/firmenevent-berlin/" "/en/corporate-events-berlin/" -}}
+{{- $showactsPath := cond (eq $lang "de") "/showacts/" "/en/showacts/" -}}
+{{- $walkingPath := cond (eq $lang "de") "/walking-acts/" "/en/walking-acts/" -}}
+{{- $showsPath := cond (eq $lang "de") "/shows/" "/en/shows/" -}}
+{{- $aboutPath := cond (eq $lang "de") "/ueber-uns/" "/en/about/" -}}
+{{- $contactPath := cond (eq $lang "de") "/kontakt/" "/en/contact/" -}}
+
+<header class="sticky top-0 z-40 border-b border-white/10 bg-stage-black/85 backdrop-blur-md">
+  <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
+    <a href="{{ .Site.Home.RelPermalink }}" class="inline-flex min-h-11 items-center gap-3 text-base font-extrabold tracking-tight text-stage-ivory transition-colors hover:text-stage-amber sm:text-lg">
+      <span class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-stage-amber text-xs font-extrabold text-stage-black">FM</span>
+      <span>The Funky Monkeys</span>
+    </a>
+
+    <nav aria-label="Main navigation" class="hidden items-center gap-1 lg:flex">
+      <a href="{{ $showactsPath }}" class="inline-flex min-h-11 items-center rounded-lg px-3.5 text-sm font-medium text-stage-ivory/85 transition-colors hover:bg-white/5 hover:text-stage-ivory">{{ i18n "nav_showacts" }}</a>
+      <a href="{{ $walkingPath }}" class="inline-flex min-h-11 items-center rounded-lg px-3.5 text-sm font-medium text-stage-ivory/85 transition-colors hover:bg-white/5 hover:text-stage-ivory">{{ i18n "nav_walking_acts" }}</a>
+      <a href="{{ $showsPath }}" class="inline-flex min-h-11 items-center rounded-lg px-3.5 text-sm font-medium text-stage-ivory/85 transition-colors hover:bg-white/5 hover:text-stage-ivory">{{ i18n "nav_shows" }}</a>
+      <a href="{{ $b2bPath }}" class="inline-flex min-h-11 items-center rounded-lg px-3.5 text-sm font-medium text-stage-ivory/85 transition-colors hover:bg-white/5 hover:text-stage-ivory">{{ i18n "nav_b2b" }}</a>
+      <a href="{{ $aboutPath }}" class="inline-flex min-h-11 items-center rounded-lg px-3.5 text-sm font-medium text-stage-ivory/85 transition-colors hover:bg-white/5 hover:text-stage-ivory">{{ i18n "nav_about" }}</a>
+      <a href="{{ $contactPath }}" class="inline-flex min-h-11 items-center rounded-lg px-3.5 text-sm font-medium text-stage-ivory/85 transition-colors hover:bg-white/5 hover:text-stage-ivory">{{ i18n "nav_contact" }}</a>
+    </nav>
+
+    <div class="flex items-center gap-2">
+      {{- if .IsTranslated -}}
+        {{- range .Translations -}}
+          <a href="{{ .RelPermalink }}" hreflang="{{ .Language.Lang }}" aria-label="{{ i18n "lang_switch_label" }}: {{ .Language.Label }}" class="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg border border-white/15 px-3 text-xs font-semibold uppercase tracking-wider text-stage-ivory/90 transition-colors hover:border-stage-amber hover:text-stage-amber">
+            {{ .Language.Lang }}
+          </a>
+        {{- end -}}
+      {{- else -}}
+        {{- range .Site.Languages -}}
+          {{- if ne .Lang $lang -}}
+            {{- $fallback := cond (eq .Lang "de") "/" "/en/" -}}
+            <a href="{{ $fallback }}" hreflang="{{ .Lang }}" aria-label="{{ i18n "lang_switch_label" }}: {{ .Label }}" class="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg border border-white/15 px-3 text-xs font-semibold uppercase tracking-wider text-stage-ivory/90 transition-colors hover:border-stage-amber hover:text-stage-amber">
+              {{ .Lang }}
+            </a>
+          {{- end -}}
+        {{- end -}}
+      {{- end -}}
+
+      <a href="{{ $contactPath }}#booking" data-cta-track="header_book" class="hidden min-h-11 items-center rounded-xl bg-stage-amber px-4 text-sm font-semibold text-stage-black transition-colors hover:bg-stage-amber-hover sm:inline-flex">
+        {{ i18n "nav_cta" }}
+      </a>
+
+      <button type="button" data-drawer-open aria-expanded="false" aria-controls="mobile-nav-drawer" aria-label="{{ i18n "nav_menu_open" }}" class="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg border border-white/15 text-stage-ivory transition-colors hover:border-stage-amber lg:hidden">
+        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16" />
+        </svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div id="mobile-nav-drawer" data-mobile-drawer aria-hidden="true" role="dialog" aria-modal="true" aria-label="Mobile Navigation" class="fixed inset-0 z-50 hidden lg:hidden">
+  <div data-drawer-close class="fixed inset-0 bg-black/80 backdrop-blur-sm"></div>
+  <div class="relative ml-auto flex h-full w-full max-w-sm flex-col justify-between border-l border-white/10 bg-stage-charcoal p-6 pb-[calc(1.5rem+env(safe-area-inset-bottom))]">
+    <div>
+      <div class="flex items-center justify-between border-b border-white/10 pb-4">
+        <span class="font-display text-lg font-bold text-stage-ivory">The Funky Monkeys</span>
+        <button type="button" data-drawer-close aria-label="{{ i18n "nav_menu_close" }}" class="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg border border-white/15 text-stage-ivory hover:border-stage-amber">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" d="M6 6l12 12M18 6L6 18" />
+          </svg>
+        </button>
+      </div>
+      <nav aria-label="Mobile navigation" class="mt-6 flex flex-col gap-2">
+        <a href="{{ .Site.Home.RelPermalink }}" class="flex min-h-11 items-center rounded-xl px-4 text-base font-medium text-stage-ivory hover:bg-white/5">{{ i18n "nav_home" }}</a>
+        <a href="{{ $showactsPath }}" class="flex min-h-11 items-center rounded-xl px-4 text-base font-medium text-stage-ivory hover:bg-white/5">{{ i18n "nav_showacts" }}</a>
+        <a href="{{ $walkingPath }}" class="flex min-h-11 items-center rounded-xl px-4 text-base font-medium text-stage-ivory hover:bg-white/5">{{ i18n "nav_walking_acts" }}</a>
+        <a href="{{ $showsPath }}" class="flex min-h-11 items-center rounded-xl px-4 text-base font-medium text-stage-ivory hover:bg-white/5">{{ i18n "nav_shows" }}</a>
+        <a href="{{ $b2bPath }}" class="flex min-h-11 items-center rounded-xl px-4 text-base font-medium text-stage-ivory hover:bg-white/5">{{ i18n "nav_b2b" }}</a>
+        <a href="{{ $aboutPath }}" class="flex min-h-11 items-center rounded-xl px-4 text-base font-medium text-stage-ivory hover:bg-white/5">{{ i18n "nav_about" }}</a>
+        <a href="{{ $contactPath }}" class="flex min-h-11 items-center rounded-xl px-4 text-base font-medium text-stage-ivory hover:bg-white/5">{{ i18n "nav_contact" }}</a>
+      </nav>
+    </div>
+    <div class="border-t border-white/10 pt-5">
+      <a href="{{ $contactPath }}#booking" data-cta-track="mobile_book" class="flex min-h-12 w-full items-center justify-center rounded-xl bg-stage-amber px-5 text-base font-semibold text-stage-black hover:bg-stage-amber-hover">
+        {{ i18n "nav_cta" }}
+      </a>
+    </div>
+  </div>
+</div>

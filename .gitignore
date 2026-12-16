@@ -1,0 +1,9 @@
+site/public/
+site/resources/_gen/
+site/.hugo_build.lock
+site/node_modules/
+node_modules/
+.env
+.DS_Store
+*.log
+coverage.out

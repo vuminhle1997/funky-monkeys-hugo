@@ -1,0 +1,16 @@
+{{- if .Site.Params.ga4MeasurementId -}}
+<aside data-consent-banner role="dialog" aria-label="{{ i18n "consent_title" }}" class="fixed right-4 bottom-4 left-4 z-40 hidden sm:left-auto sm:max-w-md">
+  <div class="rounded-2xl border border-white/15 bg-stage-surface/95 p-5 shadow-2xl backdrop-blur-md">
+    <h2 class="text-sm font-bold text-stage-ivory">{{ i18n "consent_title" }}</h2>
+    <p class="mt-2 text-xs leading-relaxed text-stage-stone">{{ i18n "consent_text" }}</p>
+    <div class="mt-4 flex flex-wrap items-center gap-2.5">
+      <button type="button" data-consent-accept class="inline-flex min-h-11 items-center justify-center rounded-xl bg-stage-amber px-4 text-xs font-semibold text-stage-black hover:bg-stage-amber-hover">
+        {{ i18n "consent_accept" }}
+      </button>
+      <button type="button" data-consent-decline class="inline-flex min-h-11 items-center justify-center rounded-xl border border-white/15 px-4 text-xs font-medium text-stage-ivory hover:border-white/30">
+        {{ i18n "consent_decline" }}
+      </button>
+    </div>
+  </div>
+</aside>
+{{- end -}}

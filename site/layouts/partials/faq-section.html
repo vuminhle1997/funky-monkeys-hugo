@@ -1,0 +1,19 @@
+{{- with .Params.faqs -}}
+<section class="border-t border-white/10 py-20 sm:py-24">
+  <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+    <div class="max-w-2xl" data-reveal>
+      <p class="text-xs font-semibold uppercase tracking-widest text-stage-amber">{{ i18n "faq_eyebrow" }}</p>
+      <h2 class="mt-3 text-3xl font-extrabold tracking-tight text-stage-ivory sm:text-4xl">{{ $.Params.faqTitle | default (i18n "faq_title") }}</h2>
+    </div>
+
+    <div class="mt-10 grid gap-6 md:grid-cols-2" data-stagger>
+      {{- range . -}}
+      <article data-stagger-item class="rounded-2xl border border-white/10 bg-stage-charcoal/80 p-6 sm:p-7">
+        <h3 class="text-lg font-bold text-stage-ivory">{{ .q }}</h3>
+        <p class="mt-3 text-sm leading-relaxed text-stage-stone sm:text-base">{{ .a }}</p>
+      </article>
+      {{- end -}}
+    </div>
+  </div>
+</section>
+{{- end -}}

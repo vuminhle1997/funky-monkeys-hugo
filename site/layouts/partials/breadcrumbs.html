@@ -1,0 +1,17 @@
+{{- if not .IsHome -}}
+<nav aria-label="Breadcrumb" class="mb-6">
+  <ol class="flex flex-wrap items-center gap-2 text-xs text-stage-stone sm:text-sm">
+    <li>
+      <a href="{{ .Site.Home.RelPermalink }}" class="inline-flex min-h-11 items-center hover:text-stage-amber">{{ i18n "breadcrumb_home" }}</a>
+    </li>
+    {{- if and .Parent (not .Parent.IsHome) -}}
+    <li aria-hidden="true">/</li>
+    <li>
+      <a href="{{ .Parent.RelPermalink }}" class="inline-flex min-h-11 items-center hover:text-stage-amber">{{ .Parent.Title }}</a>
+    </li>
+    {{- end -}}
+    <li aria-hidden="true">/</li>
+    <li aria-current="page" class="font-medium text-stage-ivory">{{ .Title }}</li>
+  </ol>
+</nav>
+{{- end -}}

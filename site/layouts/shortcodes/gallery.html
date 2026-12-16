@@ -1,0 +1,13 @@
+{{- $pattern := .Get "match" | default "gallery*" -}}
+{{- $images := $.Page.Resources.Match $pattern -}}
+{{- if gt (len $images) 0 -}}
+<div class="my-10 grid gap-4 sm:grid-cols-2" data-stagger>
+  {{- range $images -}}
+  <figure data-stagger-item class="overflow-hidden rounded-2xl border border-white/10 bg-stage-charcoal">
+    <div class="aspect-video overflow-hidden">
+      {{- partial "responsive-img.html" (dict "src" . "alt" ($.Page.Title) "sizes" "(min-width: 640px) 48vw, 100vw") -}}
+    </div>
+  </figure>
+  {{- end -}}
+</div>
+{{- end -}}

@@ -1,0 +1,9 @@
+.git/
+site/public/
+site/resources/
+site/node_modules/
+site/package-lock.json
+site/layouts/
+site/archetypes/
+go.sum
+.env

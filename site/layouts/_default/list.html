@@ -1,0 +1,58 @@
+{{- define "main" -}}
+<section class="py-16 sm:py-24">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    {{- partial "breadcrumbs.html" . -}}
+
+    <header class="max-w-3xl" data-reveal>
+      {{- with .Params.eyebrow }}
+      <p class="text-xs font-semibold uppercase tracking-widest text-stage-amber">{{ . }}</p>
+      {{- end }}
+      <h1 class="mt-3 text-4xl font-extrabold tracking-tight text-stage-ivory sm:text-5xl">{{ .Title }}</h1>
+      {{- with .Params.lead }}
+      <p class="mt-5 text-base leading-relaxed text-stage-ivory/85 sm:text-xl">{{ . }}</p>
+      {{- end }}
+    </header>
+
+    {{- if .Content -}}
+    <div class="prose-stage mt-10 max-w-4xl">
+      {{ .Content }}
+    </div>
+    {{- end -}}
+
+    {{- if gt (len .Pages) 0 -}}
+    <div class="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3" data-stagger>
+      {{- range .Pages -}}
+      {{- $img := .Resources.GetMatch (.Params.image | default "hero*") -}}
+      {{- if not $img -}}
+        {{- $img = resources.Get (.Params.image | default $.Site.Params.defaultImage) -}}
+      {{- end -}}
+      <article data-stagger-item class="group flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-stage-charcoal/80 transition-colors hover:border-stage-amber/40">
+        {{- if $img -}}
+        <div class="aspect-video overflow-hidden">
+          {{- partial "responsive-img.html" (dict "src" $img "alt" .Title "class" "h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" "sizes" "(min-width: 1024px) 32vw, (min-width: 768px) 48vw, 100vw") -}}
+        </div>
+        {{- end -}}
+        <div class="flex flex-1 flex-col justify-between p-6">
+          <div>
+            {{- with .Params.duration }}
+            <p class="text-xs font-semibold uppercase tracking-widest text-stage-amber tabular-nums">{{ . }}</p>
+            {{- end }}
+            <h2 class="mt-2 text-2xl font-bold text-stage-ivory">{{ .Title }}</h2>
+            <p class="mt-3 text-sm leading-relaxed text-stage-stone">{{ .Description | default .Summary }}</p>
+          </div>
+          <div class="mt-6">
+            <a href="{{ .RelPermalink }}" class="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-stage-amber hover:text-stage-amber-hover">
+              <span>{{ i18n "read_more" }}</span><span aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+      </article>
+      {{- end -}}
+    </div>
+    {{- end -}}
+  </div>
+</section>
+
+{{- partial "faq-section.html" . -}}
+{{- partial "booking-form.html" (dict "Site" .Site "formId" "section-booking-form") -}}
+{{- end -}}

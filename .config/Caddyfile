@@ -1,0 +1,94 @@
+# External Caddy Reverse Proxy Configuration for The Funky Monkeys
+# Include or paste this into your external Caddy container's Caddyfile.
+#
+# IMPORTANT for HTTP/3 (QUIC) + Multiplexing:
+# 1. Expose BOTH TCP 443 and UDP 443 on your external Caddy container ("443:443/tcp" and "443:443/udp").
+# 2. Ensure your external Caddy global options block enables h1/h2/h3:
+#    {
+#      servers {
+#        protocols h1 h2 h3
+#      }
+#    }
+# 3. Ensure external Caddy shares the Docker network (CADDY_NETWORK, default: "caddy").
+
+# Redirect secondary domain and non-www apex to canonical https://www.funky-monkeys.show
+funky-monkeys.de, www.funky-monkeys.de, funky-monkeys.show {
+	redir https://www.funky-monkeys.show{uri} permanent
+}
+
+www.funky-monkeys.show {
+	encode zstd gzip
+
+	# Security & Transport Headers
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "SAMEORIGIN"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		Permissions-Policy "camera=(), microphone=(), geolocation=()"
+		Content-Security-Policy "default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://www.google-analytics.com; font-src 'self'; connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com; frame-src https://www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self';"
+		-Server
+	}
+
+	# Multi-tier Caching Policy
+	@immutable path *.css *.js *.woff2 *.webp *.avif *.jpg *.jpeg *.png *.svg *.ico
+	header @immutable Cache-Control "public, max-age=31536000, immutable"
+
+	@documents {
+		not path /api/* /healthz *.css *.js *.woff2 *.webp *.avif *.jpg *.jpeg *.png *.svg *.ico
+	}
+	header @documents Cache-Control "public, max-age=300, stale-while-revalidate=86400, stale-if-error=604800"
+
+	# Legacy URL preservation (301 permanent redirects)
+	redir /the-show-waiters /walking-acts/the-show-waiters/ permanent
+	redir /the-show-waiters/ /walking-acts/the-show-waiters/ permanent
+	redir /en/the-show-waiters /en/walking-acts/the-show-waiters/ permanent
+	redir /en/the-show-waiters/ /en/walking-acts/the-show-waiters/ permanent
+	redir /xmas-walking-act /walking-acts/xmas-walking-act/ permanent
+	redir /groove /shows/groove/ permanent
+	redir /x-mas-delight /shows/x-mas-delight/ permanent
+
+	# Intentionally removed Strapi test slug
+	@removed path /blackpink-test /blackpink-test/* /en/blackpink-test /en/blackpink-test/*
+	respond @removed 410
+
+	# Go SMTP Booking API & Healthcheck (never cached, low-latency streaming)
+	handle /api/* {
+		header Cache-Control "no-store"
+		reverse_proxy funky-monkeys-mailer:8080 {
+			flush_interval -1
+			transport http {
+				keepalive 60s
+				keepalive_idle_conns 32
+				dial_timeout 5s
+				response_header_timeout 20s
+			}
+		}
+	}
+
+	handle /healthz {
+		header Cache-Control "no-store"
+		reverse_proxy funky-monkeys-mailer:8080 {
+			flush_interval -1
+			transport http {
+				keepalive 60s
+				keepalive_idle_conns 16
+				dial_timeout 3s
+			}
+		}
+	}
+
+	# Static Hugo Frontend Container (HTTP/2 cleartext multiplexed streaming)
+	handle {
+		reverse_proxy funky-monkeys-web:8080 {
+			flush_interval -1
+			transport http {
+				versions h2c 1.1
+				keepalive 90s
+				keepalive_idle_conns 64
+				compression off
+				dial_timeout 3s
+			}
+		}
+	}
+}

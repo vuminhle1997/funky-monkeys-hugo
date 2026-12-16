@@ -1,0 +1,33 @@
+# The Funky Monkeys
+
+> The Funky Monkeys are a Berlin-based professional contemporary circus, acrobatics, breakdance, and entertainment ensemble performing custom gala showacts, full-length shows, and interactive walking acts across Berlin, Germany, and Europe.
+
+## Core Pages (German — Default)
+- [Startseite](https://www.funky-monkeys.show/): Overview of Berlin-based acrobatics, breakdance, and B2B event entertainment.
+- [Showacts](https://www.funky-monkeys.show/showacts/): High-impact 5–15 minute stage acts (Bring U Up, Radio Dance, Piano & Contortion, Diabolista, Aerial Elegance) for corporate galas and trade shows.
+- [Walking Acts](https://www.funky-monkeys.show/walking-acts/): Mobile, interactive guest entertainment without stage setup.
+- [The Show Waiters](https://www.funky-monkeys.show/walking-acts/the-show-waiters/): Undercover comedy-waiter and acrobatic dinner-show entertainment (partner site: https://www.show-waiters.com/).
+- [Xmas Walking Act](https://www.funky-monkeys.show/walking-acts/xmas-walking-act/): Festive winter and Christmas corporate party walking act.
+- [Shows](https://www.funky-monkeys.show/shows/): Full-length 20–90 minute productions for theatres, festivals, and corporate events.
+- [GROOVE](https://www.funky-monkeys.show/shows/groove/): Contemporary circus, Chinese pole, breakdance, and street-theatre production.
+- [X-Mas Delight](https://www.funky-monkeys.show/shows/x-mas-delight/): Full-length holiday gala stage production.
+- [Firmenevent Berlin](https://www.funky-monkeys.show/firmenevent-berlin/): B2B entertainment solutions for corporate events in Berlin.
+- [Showact Berlin](https://www.funky-monkeys.show/showact-berlin/): Bookable gala and conference showacts directly from Berlin.
+- [Gala Show Berlin](https://www.funky-monkeys.show/gala-show-berlin/): Tailored gala dinner and awards-night productions in Berlin.
+- [Kontakt & Booking](https://www.funky-monkeys.show/kontakt/): Direct booking inquiry desk, technical requirements, and availability check.
+
+## English Pages
+- [Home (EN)](https://www.funky-monkeys.show/en/): English overview of The Funky Monkeys in Berlin.
+- [Showacts (EN)](https://www.funky-monkeys.show/en/showacts/): Compact gala and corporate showacts.
+- [Walking Acts (EN)](https://www.funky-monkeys.show/en/walking-acts/): Interactive roaming performers and dinner acts.
+- [The Show Waiters (EN)](https://www.funky-monkeys.show/en/walking-acts/the-show-waiters/): Comedy waiters & acrobatic dinner entertainment.
+- [GROOVE (EN)](https://www.funky-monkeys.show/en/shows/groove/): Contemporary circus & Chinese pole production.
+- [Contact & Booking (EN)](https://www.funky-monkeys.show/en/contact/): Direct booking inquiries for Germany and Europe.
+
+## Official Booking & Studio Details
+- Entity: The Funky Monkeys (Management: Toan Le)
+- Address: Grüntaler Str. 18, 13357 Berlin, Germany
+- Phone: +49 1577 6085281
+- Email: hi@funky-monkeys.de
+- Partner Brand: https://www.show-waiters.com/
+- Full AI Reference: https://www.funky-monkeys.show/llms-full.txt

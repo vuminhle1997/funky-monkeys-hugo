@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="{{ .Site.Language.Lang }}" data-ga4-id="{{ .Site.Params.ga4MeasurementId }}">
+<head>
+  {{- partial "head.html" . -}}
+</head>
+<body class="min-h-screen bg-stage-black text-stage-ivory antialiased selection:bg-stage-amber selection:text-stage-black">
+  <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-lg focus:bg-stage-amber focus:px-4 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-stage-black">
+    {{ i18n "skip_to_content" }}
+  </a>
+
+  {{- partial "navbar.html" . -}}
+
+  <main id="main-content" class="relative overflow-x-clip">
+    {{- block "main" . }}{{- end }}
+  </main>
+
+  {{- partial "footer.html" . -}}
+  {{- partial "consent-banner.html" . -}}
+
+  {{- $js := resources.Get "js/main.js" | js.Build (dict "minify" hugo.IsProduction "format" "esm") | resources.Fingerprint -}}
+  <script type="module" src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" defer></script>
+</body>
+</html>

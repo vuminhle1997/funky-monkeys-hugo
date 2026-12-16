@@ -1,0 +1,68 @@
+{{- define "main" -}}
+{{- $img := .Resources.GetMatch (.Params.image | default "hero*") -}}
+{{- if not $img -}}
+  {{- $img = resources.Get (.Params.image | default .Site.Params.defaultImage) -}}
+{{- end -}}
+
+<article class="py-16 sm:py-24">
+  <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+    {{- partial "breadcrumbs.html" . -}}
+
+    <header class="max-w-3xl" data-reveal>
+      {{- with .Params.eyebrow }}
+      <p class="text-xs font-semibold uppercase tracking-widest text-stage-amber">{{ . }}</p>
+      {{- end }}
+      <h1 class="mt-3 text-4xl font-extrabold tracking-tight text-stage-ivory sm:text-5xl">{{ .Title }}</h1>
+      {{- with .Params.lead }}
+      <p class="mt-5 text-base leading-relaxed text-stage-ivory/85 sm:text-xl">{{ . }}</p>
+      {{- end }}
+    </header>
+
+    {{- if or .Params.duration .Params.cast .Params.stageSpace .Params.occasions -}}
+    <dl class="mt-10 grid grid-cols-2 gap-4 rounded-2xl border border-white/10 bg-stage-charcoal/80 p-6 sm:grid-cols-4">
+      {{- with .Params.duration }}
+      <div>
+        <dt class="text-xs font-semibold uppercase tracking-wider text-stage-stone">{{ i18n "spec_duration" }}</dt>
+        <dd class="mt-1.5 text-sm font-semibold text-stage-ivory tabular-nums sm:text-base">{{ . }}</dd>
+      </div>
+      {{- end }}
+      {{- with .Params.cast }}
+      <div>
+        <dt class="text-xs font-semibold uppercase tracking-wider text-stage-stone">{{ i18n "spec_cast" }}</dt>
+        <dd class="mt-1.5 text-sm font-semibold text-stage-ivory tabular-nums sm:text-base">{{ . }}</dd>
+      </div>
+      {{- end }}
+      {{- with .Params.stageSpace }}
+      <div>
+        <dt class="text-xs font-semibold uppercase tracking-wider text-stage-stone">{{ i18n "spec_stage" }}</dt>
+        <dd class="mt-1.5 text-sm font-semibold text-stage-ivory tabular-nums sm:text-base">{{ . }}</dd>
+      </div>
+      {{- end }}
+      {{- with .Params.occasions }}
+      <div>
+        <dt class="text-xs font-semibold uppercase tracking-wider text-stage-stone">{{ i18n "spec_occasions" }}</dt>
+        <dd class="mt-1.5 text-sm font-semibold text-stage-ivory sm:text-base">{{ . }}</dd>
+      </div>
+      {{- end }}
+    </dl>
+    {{- end -}}
+
+    {{- if and $img (not .Params.hideHeroImage) -}}
+    <div class="mt-10 overflow-hidden rounded-2xl border border-white/10 bg-stage-charcoal">
+      <div class="aspect-video">
+        {{- partial "responsive-img.html" (dict "src" $img "alt" .Title "sizes" "(min-width: 1024px) 960px, 100vw" "priority" true) -}}
+      </div>
+    </div>
+    {{- end -}}
+
+    <div class="prose-stage mt-12">
+      {{ .Content }}
+    </div>
+  </div>
+</article>
+
+{{- partial "faq-section.html" . -}}
+{{- if not .Params.hideBookingForm -}}
+  {{- partial "booking-form.html" (dict "Site" .Site "formId" "page-booking-form") -}}
+{{- end -}}
+{{- end -}}

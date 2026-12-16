@@ -1,0 +1,82 @@
+{{- $lang := .Site.Language.Lang -}}
+{{- $imprintPath := cond (eq $lang "de") "/impressum/" "/en/imprint/" -}}
+{{- $privacyPath := cond (eq $lang "de") "/datenschutz/" "/en/privacy/" -}}
+{{- $showactsPath := cond (eq $lang "de") "/showacts/" "/en/showacts/" -}}
+{{- $walkingPath := cond (eq $lang "de") "/walking-acts/" "/en/walking-acts/" -}}
+{{- $showsPath := cond (eq $lang "de") "/shows/" "/en/shows/" -}}
+{{- $b2bPath := cond (eq $lang "de") "/firmenevent-berlin/" "/en/corporate-events-berlin/" -}}
+{{- $contactPath := cond (eq $lang "de") "/kontakt/" "/en/contact/" -}}
+
+<footer class="border-t border-white/10 bg-stage-charcoal/70">
+  <div class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+    <div class="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
+      <div>
+        <a href="{{ .Site.Home.RelPermalink }}" class="inline-flex min-h-11 items-center gap-3 font-display text-lg font-bold text-stage-ivory">
+          <span class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-stage-amber text-xs font-extrabold text-stage-black">FM</span>
+          <span>{{ .Site.Params.brandName }}</span>
+        </a>
+        <p class="mt-3 max-w-xs text-sm leading-relaxed text-stage-stone">
+          {{ i18n "footer_tagline" }}
+        </p>
+      </div>
+
+      <div>
+        <h2 class="text-xs font-semibold uppercase tracking-widest text-stage-amber">{{ i18n "footer_formats" }}</h2>
+        <ul class="mt-4 space-y-1 text-sm">
+          <li><a href="{{ $showactsPath }}" class="inline-flex min-h-11 items-center text-stage-ivory/80 hover:text-stage-amber">{{ i18n "nav_showacts" }}</a></li>
+          <li><a href="{{ $walkingPath }}" class="inline-flex min-h-11 items-center text-stage-ivory/80 hover:text-stage-amber">{{ i18n "nav_walking_acts" }}</a></li>
+          <li><a href="{{ $showsPath }}" class="inline-flex min-h-11 items-center text-stage-ivory/80 hover:text-stage-amber">{{ i18n "nav_shows" }}</a></li>
+          <li><a href="{{ $b2bPath }}" class="inline-flex min-h-11 items-center text-stage-ivory/80 hover:text-stage-amber">{{ i18n "nav_b2b" }}</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h2 class="text-xs font-semibold uppercase tracking-widest text-stage-amber">{{ i18n "footer_company" }}</h2>
+        <address class="mt-4 space-y-1.5 text-sm not-italic leading-relaxed text-stage-ivory/85">
+          <p class="font-semibold text-stage-ivory">{{ .Site.Params.brandName }}</p>
+          <p>{{ .Site.Params.street }}</p>
+          <p>{{ .Site.Params.postalCode }} {{ .Site.Params.city }}</p>
+          <p class="pt-2">
+            <a href="tel:{{ .Site.Params.phoneHref }}" class="inline-flex min-h-11 items-center text-stage-ivory/85 hover:text-stage-amber">{{ .Site.Params.phone }}</a>
+          </p>
+          <p>
+            <a href="mailto:{{ .Site.Params.email }}" class="inline-flex min-h-11 items-center text-stage-ivory/85 hover:text-stage-amber">{{ .Site.Params.email }}</a>
+          </p>
+        </address>
+      </div>
+
+      <div>
+        <h2 class="text-xs font-semibold uppercase tracking-widest text-stage-amber">{{ i18n "footer_partner" }}</h2>
+        <p class="mt-4 text-sm leading-relaxed text-stage-stone">
+          {{ i18n "footer_partner_desc" }}
+        </p>
+        <p class="mt-2">
+          <a href="{{ .Site.Params.showWaitersURL }}" target="_blank" rel="noopener" class="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-stage-amber hover:text-stage-amber-hover">
+            show-waiters.com
+            <span aria-hidden="true">↗</span>
+          </a>
+        </p>
+        <div class="mt-4 border-t border-white/10 pt-4">
+          <h3 class="text-xs font-semibold uppercase tracking-widest text-stage-stone">{{ i18n "footer_legal" }}</h3>
+          <ul class="mt-2 space-y-1 text-sm">
+            <li><a href="{{ $contactPath }}" class="inline-flex min-h-11 items-center text-stage-ivory/80 hover:text-stage-amber">{{ i18n "nav_contact" }}</a></li>
+            <li><a href="{{ $imprintPath }}" class="inline-flex min-h-11 items-center text-stage-ivory/80 hover:text-stage-amber">{{ i18n "footer_imprint" }}</a></li>
+            <li><a href="{{ $privacyPath }}" class="inline-flex min-h-11 items-center text-stage-ivory/80 hover:text-stage-amber">{{ i18n "footer_privacy" }}</a></li>
+            {{- if .Site.Params.ga4MeasurementId -}}
+            <li>
+              <button type="button" data-consent-reopen class="inline-flex min-h-11 items-center text-left text-stage-stone hover:text-stage-amber">
+                {{ i18n "footer_cookie_settings" }}
+              </button>
+            </li>
+            {{- end -}}
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-12 flex flex-col items-start justify-between gap-4 border-t border-white/10 pt-8 text-xs text-stage-stone sm:flex-row sm:items-center">
+      <p>© {{ now.Year }} {{ .Site.Params.brandName }} · {{ .Site.Params.street }}, {{ .Site.Params.postalCode }} {{ .Site.Params.city }}</p>
+      <p><a href="/llms.txt" class="hover:text-stage-ivory">llms.txt</a> · <a href="/sitemap.xml" class="hover:text-stage-ivory">sitemap.xml</a></p>
+    </div>
+  </div>
+</footer>
