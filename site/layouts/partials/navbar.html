@@ -25,7 +25,7 @@
     <div class="flex items-center gap-2">
       {{- if .IsTranslated -}}
         {{- range .Translations -}}
-          <a href="{{ .RelPermalink }}" hreflang="{{ .Language.Lang }}" aria-label="{{ i18n "lang_switch_label" }}: {{ .Language.Label }}" class="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg border border-white/15 px-3 text-xs font-semibold uppercase tracking-wider text-stage-ivory/90 transition-colors hover:border-stage-amber hover:text-stage-amber">
+          <a href="{{ .RelPermalink }}" hreflang="{{ .Language.Lang }}" aria-label="{{ i18n "lang_switch_label" }}: {{ cond (eq .Language.Lang "de") "Deutsch" "English" }}" class="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg border border-white/15 px-3 text-xs font-semibold uppercase tracking-wider text-stage-ivory/90 transition-colors hover:border-stage-amber hover:text-stage-amber">
             {{ .Language.Lang }}
           </a>
         {{- end -}}
@@ -33,7 +33,7 @@
         {{- range .Site.Languages -}}
           {{- if ne .Lang $lang -}}
             {{- $fallback := cond (eq .Lang "de") "/" "/en/" -}}
-            <a href="{{ $fallback }}" hreflang="{{ .Lang }}" aria-label="{{ i18n "lang_switch_label" }}: {{ .Label }}" class="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg border border-white/15 px-3 text-xs font-semibold uppercase tracking-wider text-stage-ivory/90 transition-colors hover:border-stage-amber hover:text-stage-amber">
+            <a href="{{ $fallback }}" hreflang="{{ .Lang }}" aria-label="{{ i18n "lang_switch_label" }}: {{ cond (eq .Lang "de") "Deutsch" "English" }}" class="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg border border-white/15 px-3 text-xs font-semibold uppercase tracking-wider text-stage-ivory/90 transition-colors hover:border-stage-amber hover:text-stage-amber">
               {{ .Lang }}
             </a>
           {{- end -}}
